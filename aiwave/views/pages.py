@@ -575,7 +575,7 @@ def audit_report(request):
 # About Us Page (like madgicx why-madgicx)
 def about_us(request):
     return render(request, "pages/about.html", {
-        "title": "About MarketingTool – AI Marketing OS for Ads", "page_description": "MarketingTool is an AI Marketing Operating System for Google and Meta Ads — built by ex-ad operators to eliminate manual campaign work.",
+        "title": "About MarketingTool.Pro – Ai marketingtool LLC, USA", "page_description": "MarketingTool.Pro is an AI marketing operating system for Google and Meta Ads, built by Ai marketingtool LLC (USA) to eliminate manual campaign work.",
         "mainTitle": "Why MarketingTool?",
         "subtitle": "AI Tool"
     })
