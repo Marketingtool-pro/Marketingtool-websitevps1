@@ -15021,7 +15021,8 @@ span.rainbow-demo-btn {
 
 .rainbow-rn-cta .content-wrapper {
   padding: 68px 80px 60px;
-  background: var(--color-primary);
+  /* #7C55F2 instead of --color-primary (#805AF5): white text needs 4.5:1 contrast (WCAG AA); 4.47 -> 4.73 */
+  background: #7C55F2;
   border-radius: 12px;
   position: relative;
   align-items: center;
