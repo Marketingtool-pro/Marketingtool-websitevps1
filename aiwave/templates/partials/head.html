@@ -35,7 +35,8 @@
     <link rel="shortcut icon" type="image/x-icon" href="{{ meta_vars.favicon_logo }}">
     <!-- CSS -->
     <link rel="stylesheet" href="{% static 'css/vendor/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/plugins/fontawesome-all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/plugins/fontawesome-all.min.css' %}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{% static 'css/plugins/fontawesome-all.min.css' %}"></noscript>
     <link rel="stylesheet" href="{% static 'css/plugins/feature.css' %}">
     <link rel="stylesheet" href="{% static 'css/plugins/animation.css' %}">
     <link rel="stylesheet" href="{% static 'css/plugins/slick.css' %}">
@@ -185,6 +186,7 @@
       privacy-policy-id="a9a89f7f-a671-4ea9-83ef-40f0849b7c68"
       data-language="en"
       src="https://policygenerator.usercentrics.eu/api/privacy-policy"
+      defer
     ></script>
     <!-- Ketch Privacy Consent Management -->
     <script>!function(){window.semaphore=window.semaphore||[],window.ketch=function(){window.semaphore.push(arguments)};var e=document.createElement("script");e.type="text/javascript",e.src="https://global.ketchcdn.com/web/v3/config/ai_marketingtool/website_smart_tag/boot.js",e.defer=e.async=!0,document.getElementsByTagName("head")[0].appendChild(e)}();</script>
