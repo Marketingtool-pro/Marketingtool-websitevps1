@@ -5,7 +5,7 @@
   {% load static %} {% include './partials/head.html' %}
 
   <body>
-<!-- GTM noscript --><noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-MGJ9XD52\" height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript>
+<!-- GTM noscript --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MGJ9XD52" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <main class="page-wrapper">
       <!-- Start Header Area  -->
       <header
@@ -224,9 +224,7 @@
             </div>
             <div class="col-lg-11 col-xl-11 justify-content-center">
               <div class="slider-frame">
-                <img
-                  class="slider-image-effect"
-                  src="{% static 'images/bg/slider-main-image.png' %}"
+                <img fetchpriority="high" class="slider-image-effect" src="{% static 'images/bg/slider-main-image.png' %}"
                   alt="Banner Images" />
               </div>
             </div>
