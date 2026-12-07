@@ -185,6 +185,14 @@ def blogDetails(request, slug):
                 else:
                     desc_source = _cut.rsplit(' ', 1)[0].rstrip(' ,.;:-–—') + '.'
             context['page_description'] = desc_source
+            # SEO: share each post with its own featured image (og:image /
+            # twitter:image) instead of the generic site image.
+            try:
+                _img = getattr(post, 'featured_image', None)
+                if _img and getattr(_img, 'name', ''):
+                    context['page_og_image'] = request.build_absolute_uri(_img.url).replace('http://', 'https://', 1)
+            except Exception:
+                pass
     except Http404:
         raise
     except Exception as e:
