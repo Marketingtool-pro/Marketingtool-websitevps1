@@ -130,6 +130,31 @@ def blog(request):
         **(context or {})
     })
 
+# SEO: hand-written <title> tags (30-60 chars) for blog posts whose long
+# titles were cut mid-phrase by the 60-char word-boundary rule. Keyed by slug;
+# the post's H1 and stored title are unchanged.
+_BLOG_SEO_TITLES = {
+    'ppc-account-audit-how-to-identify-hidden-waste-and-unlock-growth-opportunities': 'PPC Account Audit: Find Hidden Waste and Unlock Growth',
+    'writing-google-ads-copy-that-converts-ai-powered-headline-and-description-strategies': 'Google Ads Copy That Converts: AI Headline Strategies',
+    'technical-seo-audits-how-ai-identifies-and-prioritizes-the-fixes-that-matter-most': 'Technical SEO Audits: How AI Prioritizes the Fixes',
+    'content-rewriting-vs-content-creation-when-to-update-and-when-to-start-fresh': 'Content Rewriting vs. Creation: Update or Start Fresh?',
+    'how-concept-explainer-tools-help-marketers-simplify-complex-products': 'How Concept Explainer Tools Simplify Complex Products',
+    'the-complete-guide-to-ai-powered-blog-writing-from-ideas-to-published-posts': 'AI-Powered Blog Writing: From Ideas to Published Posts',
+    'ai-article-rewriting-how-to-transform-existing-content-into-fresh-high-performing-assets': 'AI Article Rewriting: Turn Old Content Into Fresh Assets',
+    'instagram-reels-scripts-that-go-viral-ai-powered-short-form-video-content-strategy': 'Viral Instagram Reels Scripts: AI Short-Form Video Strategy',
+    'facebook-ad-creative-that-stops-the-scroll-lessons-from-10000-ai-generated-campaigns': 'Scroll-Stopping Facebook Ad Creative: AI Campaign Lessons',
+    'conversion-rate-optimization-with-ai-testing-faster-and-smarter-than-ever': 'CRO with AI: Testing Faster and Smarter Than Ever',
+    'real-time-marketing-analytics-why-waiting-for-weekly-reports-is-costing-you-money': 'Real-Time Marketing Analytics: Why Weekly Reports Cost You',
+    'predictive-marketing-analytics-forecasting-campaign-performance-before-you-spend-a-dollar': 'Predictive Marketing Analytics: Forecast Campaign Results',
+    'multi-channel-attribution-how-ai-solves-marketings-hardest-measurement-problem': 'Multi-Channel Attribution: How AI Solves Measurement',
+    'performance-intelligence-dashboards-how-ai-transforms-raw-marketing-data-into-actionable-insights': 'Performance Dashboards: How AI Turns Data Into Insights',
+    'abandoned-cart-recovery-ai-email-sequences-that-win-back-25-of-lost-sales': 'Abandoned Cart Recovery: AI Emails That Win Back Lost Sales',
+    'how-to-write-shopify-collection-descriptions-that-actually-drive-sales': 'How to Write Shopify Collection Descriptions That Sell',
+    'shopify-seo-in-2026-how-ai-tools-are-dominating-e-commerce-search-rankings': 'Shopify SEO in 2026: How AI Tools Win E-commerce Rankings',
+    '7-ai-powered-product-description-strategies-that-increase-shopify-conversion-rates': '7 AI Product Description Tips to Raise Shopify Conversions',
+    'how-ai-marketing-agents-are-replacing-traditional-campaign-management-in-2026': 'How AI Agents Are Replacing Campaign Management in 2026',
+}
+
 def blogDetails(request, slug):
     """View for displaying a single blog post"""
     try:
@@ -152,6 +177,9 @@ def blogDetails(request, slug):
         post = context.get('post')
         if post:
             _t = (getattr(post, 'title', '') or '').strip()
+            # SEO: hand-written <title> for posts whose word-boundary cut
+            # would end mid-phrase (e.g. "...Marketing's Hardest").
+            _t = _BLOG_SEO_TITLES.get(slug, _t)
             if len(_t) > 60:
                 # SEO: cut long titles at a word boundary (max 60 chars) and
                 # drop a dangling stop-word, instead of ending the <title> with "…".
