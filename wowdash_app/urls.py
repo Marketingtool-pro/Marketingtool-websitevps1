@@ -88,7 +88,7 @@ urlpatterns = [
     path('newsletter/campaign/create/', new_features.newsletter_campaign_create, name='newsletter_campaign_create'),
     path('newsletter/subscriber/add/', new_features.newsletter_subscriber_add, name='newsletter_subscriber_add'),
 
-    # AI Assistant (Claude Opus 4.5)
+    # AI Assistant (Claude Fable 5.2)
     path('assistant/', new_features.ai_assistant, name='ai_assistant'),
     path('assistant/chat/', new_features.ai_assistant_chat, name='ai_assistant_chat'),
     path('assistant/new/', new_features.ai_assistant_new_conversation, name='ai_assistant_new_conversation'),
