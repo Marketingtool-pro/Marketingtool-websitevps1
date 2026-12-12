@@ -5,7 +5,7 @@ New Features Views for wowdash_app
 - AI Blog Generator
 - Analytics Dashboard
 - Email Newsletter
-- Personal AI Assistant (Claude Opus 4.5)
+- Personal AI Assistant (Claude Fable 5.2)
 """
 
 import json
@@ -417,7 +417,7 @@ def ai_assistant(request):
 @admin_required
 @require_http_methods(["POST"])
 def ai_assistant_chat(request):
-    """Handle AI Assistant chat with Claude Opus 4.5"""
+    """Handle AI Assistant chat with Claude Fable 5.2"""
     import anthropic
 
     data = json.loads(request.body)
@@ -450,13 +450,13 @@ def ai_assistant_chat(request):
             'content': msg.content
         })
 
-    # Call Claude Opus 4.5
+    # Call Claude Fable 5.2
     try:
         client = anthropic.Anthropic(
             api_key=os.environ.get('ANTHROPIC_API_KEY', '')
         )
 
-        system_prompt = """You are a Personal AI Assistant for MarketingTool.Pro, powered by Claude Opus 4.5.
+        system_prompt = """You are a Personal AI Assistant for MarketingTool.Pro, powered by Claude Fable 5.2.
 
 You help the admin with:
 - Content creation (blogs, social media posts, ad copy)
@@ -478,14 +478,33 @@ When creating content:
 
 Current date: """ + datetime.now().strftime('%Y-%m-%d')
 
-        response = client.messages.create(
-            model="claude-opus-4-5-20251101",
-            max_tokens=4096,
+        # Claude Fable 5.2 always thinks: thinking tokens count against
+        # max_tokens, and content[0] is a thinking block, not the reply.
+        # fallbacks="default" re-runs a safety-declined request on a
+        # fallback model inside the same call.
+        response = client.beta.messages.create(
+            model="claude-fable-5-2",
+            max_tokens=16000,
+            output_config={"effort": "medium"},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
             system=system_prompt,
             messages=history
         )
 
-        assistant_message = response.content[0].text
+        if response.stop_reason == "refusal":
+            return JsonResponse({
+                'success': False,
+                'error': 'The assistant could not answer this request. Please rephrase it.'
+            })
+
+        assistant_message = "".join(
+            block.text for block in response.content if block.type == "text"
+        ).strip()
+        if not assistant_message:
+            raise RuntimeError(
+                f"Claude returned no text (stop_reason={response.stop_reason})"
+            )
 
         # Save assistant response
         AssistantMessage.objects.create(

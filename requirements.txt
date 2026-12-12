@@ -13,3 +13,4 @@ django-user-agents
 twilio
 markdown
 pillow
+anthropic>=2.20.0
