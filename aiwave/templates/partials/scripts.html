@@ -8,7 +8,9 @@
 <script src="{% static 'js/vendor/sal.min.js' %}"></script>
 <script src="{% static 'js/vendor/slick.min.js' %}"></script>
 <script src="{% static 'js/vendor/text-type.js' %}"></script>
-<script src="{% static 'js/vendor/prism.js' %}"></script>
+<script>/* Prism (636 KB) only on pages with code blocks - SEO perf 2026-12-14 */
+if (document.querySelector('code[class*="language-"]')) { var _ps=document.createElement('script'); _ps.src="{% static 'js/vendor/prism.js' %}"; document.body.appendChild(_ps); }
+</script>
 <script src="{% static 'js/vendor/jquery.style.swicher.js' %}"></script>
 <script src="{% static 'js/vendor/bootstrap-select.min.js' %}"></script>
 <script src="{% static 'js/vendor/backto-top.js' %}"></script>
