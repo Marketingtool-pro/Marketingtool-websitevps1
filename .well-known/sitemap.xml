@@ -42,7 +42,7 @@
   <url><loc>https://marketingtool.pro/resources/content-writing/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://marketingtool.pro/resources/management-tools/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://marketingtool.pro/resources/ppc-research/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://marketingtool.pro/resources/ppc-audit/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://marketingtool.pro/resources/ppc-audit/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://marketingtool.pro/resources/test-drive/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 
   <!-- Solution Pages -->
@@ -145,6 +145,12 @@
   <url>
     <loc>https://marketingtool.pro/blog/campaign-manager-360-vs-google-ads/</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://marketingtool.pro/blog/negative-keywords-google-ads/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
