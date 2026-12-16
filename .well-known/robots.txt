@@ -8,7 +8,6 @@ Disallow: /nocodb/
 Disallow: /n8n/
 Disallow: /blog/?search=
 Disallow: /blog/?category=
-Disallow: /blog/?page=
 Disallow: /blog/?month=
 Disallow: /accounts/
 Disallow: /signin/
