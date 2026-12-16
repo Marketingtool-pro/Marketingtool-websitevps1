@@ -22903,4 +22903,32 @@ body.active-light-mode .slider-area.bg-transparent .inner button.btn-default.btn
   opacity: 0.5;
 }
 
+/* READABLE-LISTS 2026-12-16: numbered lists and tables in articles/guides were dark grey on a dark page */
+.rainbow-blog-details-area ol li,
+article ol li,
+.seo-guide ol li {
+  color: var(--color-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.rainbow-blog-details-area table,
+article table,
+.seo-guide .table {
+  color: var(--color-body);
+}
+.rainbow-blog-details-area table th,
+.rainbow-blog-details-area table td,
+article table th,
+article table td,
+.seo-guide .table th,
+.seo-guide .table td {
+  color: var(--color-body);
+  border-color: rgba(188, 195, 215, 0.25);
+}
+.rainbow-blog-details-area table th,
+article table th,
+.seo-guide .table th {
+  color: #fff;
+}
+
 /*# sourceMappingURL=style.css.map */
