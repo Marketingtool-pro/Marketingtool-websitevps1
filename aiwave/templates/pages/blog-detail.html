@@ -1,5 +1,6 @@
 {% extends "partials/layout/layout2.html" %}
 {% load static %}
+{% load blog_tags %}
 {% block content %}
 
 <div class="rainbow-blog-section rainbow-section-gap-big bg-color-1">
@@ -18,7 +19,6 @@
                                         <ul class="rainbow-meta-list">
                                             <li><i class="feather-user"></i><a href="#">MarketingTool Team</a></li>
                                             <li><i class="feather-calendar"></i>{{ blog_date }}</li>
-                                            <li><i class="feather-eye"></i>{{ blog_views }} views</li>
                                             <li><i class="feather-tag"></i><a href="{% url 'aiwave-blog' %}" class="category-link">{{ blog_category }}</a></li>
                                         </ul>
                                         <h1 class="title">{{ blog_title }}</h1>
@@ -33,6 +33,16 @@
                                 <div class="col-lg-12">
                                     <div class="content">
                                         {{ blog_content|safe }}
+                                        {# SEO: real posts for this topic #}
+                                        {% landing_posts request.path as topic_posts %}
+                                        {% if topic_posts %}
+                                        <h2 class="title h4 mt--30">Articles on this topic</h2>
+                                        <ul>
+                                            {% for item in topic_posts %}
+                                            <li><a href="{% url 'aiwave-blog-details' item.slug %}">{{ item.title }}</a></li>
+                                            {% endfor %}
+                                        </ul>
+                                        {% endif %}
                                     </div>
                                 </div>
                             </div>
@@ -46,7 +56,7 @@
                         <div class="inner">
                             <form class="blog-search" action="{% url 'aiwave-blog' %}" method="GET">
                                 <input type="text" name="search" placeholder="Search ...">
-                                <button type="submit" class="search-button"><i class="feather-search"></i></button>
+                                <button type="submit" class="search-button" aria-label="Search"><i class="feather-search"></i></button>
                             </form>
                         </div>
                     </div>
@@ -54,11 +64,14 @@
                         <h3 class="title">Categories</h3>
                         <div class="inner">
                             <ul class="category-list">
-                                <li><a href="{% url 'aiwave-blog' %}"><span class="left-content">All Posts</span><span class="count-text">8</span></a></li>
-                                <li><a href="#"><span class="left-content">AI Tools</span><span class="count-text">3</span></a></li>
-                                <li><a href="#"><span class="left-content">SEO</span><span class="count-text">7</span></a></li>
-                                <li><a href="#"><span class="left-content">PPC</span><span class="count-text">7</span></a></li>
-                                <li><a href="#"><span class="left-content">Writing</span><span class="count-text">7</span></a></li>
+                                <li><a href="{% url 'aiwave-blog' %}"><span class="left-content">All Posts</span></a></li>
+                                <li><a href="{% url 'blog-ai-marketing-agents' %}"><span class="left-content">AI Marketing Agents</span><span class="count-text">{{ 'AI Marketing Agents'|blog_count }}</span></a></li>
+                                <li><a href="{% url 'blog-seo-tools' %}"><span class="left-content">SEO</span><span class="count-text">{{ 'SEO Tools'|blog_count }}</span></a></li>
+                                <li><a href="{% url 'blog-ppc-tools' %}"><span class="left-content">PPC</span><span class="count-text">{{ 'Optimization & PPC'|blog_count }}</span></a></li>
+                                <li><a href="{% url 'blog-content-writing' %}"><span class="left-content">Content Writing</span><span class="count-text">{{ 'Content Writing Tools'|blog_count }}</span></a></li>
+                                <li><a href="{% url 'blog-creative-ads' %}"><span class="left-content">Creative &amp; Ads</span><span class="count-text">{{ 'Creative & Ads Tools'|blog_count }}</span></a></li>
+                                <li><a href="{% url 'blog-analytics-platform' %}"><span class="left-content">Analytics</span><span class="count-text">{{ 'Analytics Platform'|blog_count }}</span></a></li>
+                                <li><a href="{% url 'blog-ecommerce-tools' %}"><span class="left-content">E-commerce</span><span class="count-text">{{ 'E-commerce/Shopify Tools'|blog_count }}</span></a></li>
                             </ul>
                         </div>
                     </div>

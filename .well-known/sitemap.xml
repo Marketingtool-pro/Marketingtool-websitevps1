@@ -54,14 +54,14 @@
   <url><loc>https://marketingtool.pro/solutions/description-generator/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <!-- Blog Category Pages -->
-  <url><loc>https://marketingtool.pro/blog/ai-marketing-agents/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://marketingtool.pro/blog/ecommerce-tools/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://marketingtool.pro/blog/analytics-platform/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://marketingtool.pro/blog/content-writing/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://marketingtool.pro/blog/creative-ads/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://marketingtool.pro/blog/seo-tools/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://marketingtool.pro/blog/ppc-tools/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://marketingtool.pro/blog/campaign-hub/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://marketingtool.pro/blog/ai-marketing-agents/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://marketingtool.pro/blog/ecommerce-tools/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://marketingtool.pro/blog/analytics-platform/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://marketingtool.pro/blog/content-writing/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://marketingtool.pro/blog/creative-ads/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://marketingtool.pro/blog/seo-tools/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://marketingtool.pro/blog/ppc-tools/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://marketingtool.pro/blog/campaign-hub/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
   <!-- Blog Posts: PPC -->
   <url><loc>https://marketingtool.pro/blog/ppc-account-audit-how-to-identify-hidden-waste-and-unlock-growth-opportunities/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -76,7 +76,7 @@
   <url><loc>https://marketingtool.pro/blog/schema-markup-for-e-commerce-how-ai-generates-rich-results-that-dominate-search/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 
   <!-- Blog Posts: Content Writing -->
-  <url><loc>https://marketingtool.pro/blog/email-subject-lines-that-get-opened-what-ai-learned-from-analyzing-50-million-emails/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://marketingtool.pro/blog/email-subject-lines-that-get-opened-what-ai-learned-from-analyzing-50-million-emails/</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://marketingtool.pro/blog/content-rewriting-vs-content-creation-when-to-update-and-when-to-start-fresh/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://marketingtool.pro/blog/how-concept-explainer-tools-help-marketers-simplify-complex-products/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://marketingtool.pro/blog/the-complete-guide-to-ai-powered-blog-writing-from-ideas-to-published-posts/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -84,7 +84,7 @@
 
   <!-- Blog Posts: Creative & Ads -->
   <url><loc>https://marketingtool.pro/blog/instagram-reels-scripts-that-go-viral-ai-powered-short-form-video-content-strategy/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://marketingtool.pro/blog/facebook-ad-creative-that-stops-the-scroll-lessons-from-10000-ai-generated-campaigns/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://marketingtool.pro/blog/facebook-ad-creative-that-stops-the-scroll-lessons-from-10000-ai-generated-campaigns/</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://marketingtool.pro/blog/conversion-rate-optimization-with-ai-testing-faster-and-smarter-than-ever/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 
   <!-- Blog Posts: Analytics -->
@@ -151,6 +151,12 @@
   <url>
     <loc>https://marketingtool.pro/blog/negative-keywords-google-ads/</loc>
     <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://marketingtool.pro/blog/how-to-group-keywords-google-ads/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
