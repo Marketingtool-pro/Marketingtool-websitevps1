@@ -103,6 +103,26 @@
                         </div>
                     </div>
                     {% endif %}
+                    {# SEO: crawlable links to other posts in the same category #}
+                    {% related_ring post 4 as ring %}
+                    {% if ring %}
+                    <div class="related-articles mt--30 mb--30">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="border-top-1 pt--30">
+                                        <h2 class="title h4">Related articles</h2>
+                                        <ul>
+                                            {% for item in ring %}
+                                            <li><a href="{% url 'aiwave-blog-details' item.slug %}">{{ item.title }}</a></li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
                     <div class="blog-comment-area mt--40 rainbow-section-gapBottom">
                         <div class="container">
                             <div class="row">
@@ -151,7 +171,7 @@
                             <form class="blog-search" action="{% url 'aiwave-blog' %}" method="GET">
                                 {% csrf_token %}
                                 <input type="text" name="search" placeholder="Search ...">
-                                <button type="submit" class="search-button">
+                                <button type="submit" class="search-button" aria-label="Search">
                                     <i class="feather-search"></i>
                                 </button>
                             </form>

@@ -13,7 +13,7 @@
                     <form class="blog-search mb--20" action="/" method="get" style="display:inline-block;">
                         {% csrf_token %}
                         <input type="text" name="search" placeholder="Search our site..." class="search-input">
-                        <button type="submit" class="search-button"><i class="feather-search"></i></button>
+                        <button type="submit" class="search-button" aria-label="Search"><i class="feather-search"></i></button>
                     </form>
                     <div class="view-more-button">
                         <a href="{% url 'aiwave-index' %}" class="btn-default btn-border">Back to Home</a>

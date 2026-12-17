@@ -142,7 +142,7 @@ _BLOG_SEO_TITLES = {
     'the-complete-guide-to-ai-powered-blog-writing-from-ideas-to-published-posts': 'AI-Powered Blog Writing: From Ideas to Published Posts',
     'ai-article-rewriting-how-to-transform-existing-content-into-fresh-high-performing-assets': 'AI Article Rewriting: Turn Old Content Into Fresh Assets',
     'instagram-reels-scripts-that-go-viral-ai-powered-short-form-video-content-strategy': 'Viral Instagram Reels Scripts: AI Short-Form Video Strategy',
-    'facebook-ad-creative-that-stops-the-scroll-lessons-from-10000-ai-generated-campaigns': 'Scroll-Stopping Facebook Ad Creative: AI Campaign Lessons',
+    'facebook-ad-creative-that-stops-the-scroll-lessons-from-10000-ai-generated-campaigns': 'Facebook Ad Creative That Stops the Scroll: 5 Tests to Run',
     'conversion-rate-optimization-with-ai-testing-faster-and-smarter-than-ever': 'CRO with AI: Testing Faster and Smarter Than Ever',
     'real-time-marketing-analytics-why-waiting-for-weekly-reports-is-costing-you-money': 'Real-Time Marketing Analytics: Why Weekly Reports Cost You',
     'predictive-marketing-analytics-forecasting-campaign-performance-before-you-spend-a-dollar': 'Predictive Marketing Analytics: Forecast Campaign Results',
