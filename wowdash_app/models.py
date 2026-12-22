@@ -523,11 +523,17 @@ class AssistantMessage(models.Model):
     conversation = models.ForeignKey(AssistantConversation, on_delete=models.CASCADE, related_name='messages')
     role = models.CharField(max_length=10, choices=ROLE_CHOICES)
     content = models.TextField()
+    # The assistant turn exactly as the API returned it (thinking, redacted
+    # thinking, fallback and text blocks). Claude needs these blocks back,
+    # unchanged, to keep its earlier reasoning, so never edit or filter them.
+    # `content` is only the readable text for the page. Empty on user turns
+    # and on turns saved before this field existed.
+    content_blocks = models.JSONField(null=True, blank=True, editable=False)
     timestamp = models.DateTimeField(auto_now_add=True)
-    
+
     class Meta:
         ordering = ['timestamp']
-    
+
     def __str__(self):
         return f"{self.role}: {self.content[:50]}..."
 

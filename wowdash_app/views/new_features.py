@@ -26,6 +26,7 @@ from ..models import (
     NewsletterCampaign, AssistantConversation, AssistantMessage
 )
 from ..auth import admin_required
+from ..assistant_history import HISTORY_LIMIT, build_api_messages, serialize_content
 
 
 # ============================================
@@ -413,6 +414,32 @@ def ai_assistant(request):
     })
 
 
+# Fixed text: Claude's stored thinking is only valid while the system prompt
+# stays the same, so nothing that changes over time (like the date) goes here.
+# The date is added to the user turns instead (see assistant_history.py).
+ASSISTANT_SYSTEM_PROMPT = """You are a Personal AI Assistant for MarketingTool.Pro, powered by Claude Fable 5.2.
+
+You help the admin with:
+- Content creation (blogs, social media posts, ad copy)
+- Marketing strategy and insights
+- SEO recommendations
+- Analyzing marketing trends
+- Writing email newsletters
+- Social media scheduling suggestions
+- Website improvement ideas
+- Business growth strategies
+
+Be helpful, professional, and provide actionable advice. You have expertise in digital marketing, content creation, and business growth.
+
+When creating content:
+- Be creative and engaging
+- Use persuasive copywriting techniques
+- Optimize for the target platform
+- Include relevant keywords naturally
+
+A user message that starts with "[Today is YYYY-MM-DD]" tells you the current date."""
+
+
 @login_required
 @admin_required
 @require_http_methods(["POST"])
@@ -442,13 +469,13 @@ def ai_assistant_chat(request):
         content=message
     )
 
-    # Get conversation history
-    history = []
-    for msg in conversation.messages.all().order_by('timestamp')[:20]:
-        history.append({
-            'role': msg.role,
-            'content': msg.content
-        })
+    # Get conversation history: the newest messages, oldest first, ending with
+    # the user message saved above. Asking for one more than the limit tells
+    # the builder the conversation is longer than the window.
+    newest = list(
+        conversation.messages.order_by('-timestamp', '-id')[:HISTORY_LIMIT + 1]
+    )[::-1]
+    history = build_api_messages(newest)
 
     # Call Claude Fable 5.2
     try:
@@ -456,39 +483,23 @@ def ai_assistant_chat(request):
             api_key=os.environ.get('ANTHROPIC_API_KEY', '')
         )
 
-        system_prompt = """You are a Personal AI Assistant for MarketingTool.Pro, powered by Claude Fable 5.2.
-
-You help the admin with:
-- Content creation (blogs, social media posts, ad copy)
-- Marketing strategy and insights
-- SEO recommendations
-- Analyzing marketing trends
-- Writing email newsletters
-- Social media scheduling suggestions
-- Website improvement ideas
-- Business growth strategies
-
-Be helpful, professional, and provide actionable advice. You have expertise in digital marketing, content creation, and business growth.
-
-When creating content:
-- Be creative and engaging
-- Use persuasive copywriting techniques
-- Optimize for the target platform
-- Include relevant keywords naturally
-
-Current date: """ + datetime.now().strftime('%Y-%m-%d')
-
         # Claude Fable 5.2 always thinks: thinking tokens count against
         # max_tokens, and content[0] is a thinking block, not the reply.
         # fallbacks="default" re-runs a safety-declined request on a
         # fallback model inside the same call.
+        #
+        # The assistant turns in `history` carry their thinking blocks back
+        # unchanged (see assistant_history.py). The system prompt must
+        # therefore never change for an existing conversation: it is a
+        # constant, and the date travels in the user turns.
         response = client.beta.messages.create(
             model="claude-fable-5-2",
             max_tokens=16000,
+            thinking={"type": "adaptive"},
             output_config={"effort": "medium"},
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
-            system=system_prompt,
+            system=ASSISTANT_SYSTEM_PROMPT,
             messages=history
         )
 
@@ -506,11 +517,14 @@ Current date: """ + datetime.now().strftime('%Y-%m-%d')
                 f"Claude returned no text (stop_reason={response.stop_reason})"
             )
 
-        # Save assistant response
+        # Save assistant response. content_blocks keeps the turn exactly as
+        # the API returned it (thinking blocks included, even empty ones) so
+        # the next request can send it back unchanged.
         AssistantMessage.objects.create(
             conversation=conversation,
             role='assistant',
-            content=assistant_message
+            content=assistant_message,
+            content_blocks=serialize_content(response.content)
         )
 
         # Update conversation title if it's new
