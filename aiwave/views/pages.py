@@ -515,7 +515,7 @@ def n8n_create_blog(request):
 
 def render_error_page(request, status=404):
     title = 'Page Not Found' if status == 404 else 'Something Went Wrong'
-    return render(request, 'pages/404.html', {'title': title}, status=status)
+    return render(request, 'pages/404.html', {'title': title, 'noindex': True}, status=status)
 
 def custom_404_view(request, exception):
     return render_error_page(request, status=404)
