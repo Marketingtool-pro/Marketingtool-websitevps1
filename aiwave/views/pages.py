@@ -422,7 +422,11 @@ def help(request):
             message = request.POST.get('message')
 
             try:
-                process_help_contact_bal(name, email, subject, phone, message)
+                # process_help_contact_bal logs its own errors and returns None on failure.
+                if process_help_contact_bal(name, email, subject, phone, message):
+                    messages.success(request, 'Thank you. Your message has been sent.')
+                else:
+                    messages.error(request, 'Your message was not sent. Please check the form and try again, or email help@marketingtool.pro.', extra_tags='danger')
                 return redirect('aiwave-contact')
             except Exception as e:
                 log_error_to_file(e)

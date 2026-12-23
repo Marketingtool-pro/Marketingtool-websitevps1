@@ -288,11 +288,12 @@ def process_help_contact_bal(name, email, subject, phone, message):
     """Process help contact form submission"""
     try:
         # Validate required fields
-        if not all([name, email, subject, phone, message]):
-            raise ValueError("Please fill in all fields.")
+        # The contact page marks phone as optional, so a missing phone must not drop the message.
+        if not all([name, email, subject, message]):
+            raise ValueError("Please fill in all required fields.")
         
         # Create user query
-        contact_message = create_user_query_dal(name, email, subject, phone, message)
+        contact_message = create_user_query_dal(name, email, subject, phone or '', message)
         return contact_message
     except Exception as e:
         log_error_to_file(e)
