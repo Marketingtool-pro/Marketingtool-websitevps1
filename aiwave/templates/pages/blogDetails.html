@@ -50,7 +50,7 @@
                                 <div class="col-lg-12">
                                     <div class="content text-center">
                                         <div class="thumbnail">
-                                            <img class="w-100 radius" src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+                                            <img class="w-100 radius" src="{{ post.featured_image.url }}" alt="{{ post.title }}" fetchpriority="high" decoding="async">
                                         </div>
                                         <ul class="rainbow-meta-list">
                                             <li>
@@ -206,7 +206,7 @@
                                 <li>
                                     <div class="list-blog-sm">
                                         <div class="img">
-                                            <img src="{{ recent_post.featured_image.url }}" alt="{{ recent_post.title }}">
+                                            <img src="{{ recent_post.featured_image.url }}" alt="{{ recent_post.title }}" loading="lazy" decoding="async">
                                         </div>
                                         <div class="content">
                                             <a class="d-block" href="{% url 'aiwave-blog-details' recent_post.slug %}">
