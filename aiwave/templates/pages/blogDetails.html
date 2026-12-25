@@ -255,6 +255,9 @@
     </div>
 </div>
 
+{% comment %}Print the template BlogPosting only when the post body has no BlogPosting JSON-LD of its own (avoids two BlogPosting items on one page).{% endcomment %}
+{% if 'BlogPosting' not in post.html_content %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://marketingtool.pro{{ request.path }}"},"headline":"{{ post.title|truncatechars:110|escapejs }}","description":"{{ post.html_content|striptags|truncatewords:35|escapejs }}","image":"https://marketingtool.pro{{ post.featured_image.url }}","datePublished":"{{ post.created_at|date:'c' }}","articleSection":"{{ post.category|escapejs }}","author":{"@type":"Person","name":"{{ post.author.get_full_name|default:post.author.username|escapejs }}"},"publisher":{"@type":"Organization","name":"MarketingTool","url":"https://marketingtool.pro","logo":{"@type":"ImageObject","url":"https://marketingtool.pro/static/images/logo/logo.jpeg"}}}</script>
+{% endif %}
 
 {% endblock content %}
